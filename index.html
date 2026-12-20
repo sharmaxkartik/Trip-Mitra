@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TripMitra · AI travel planner</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0b2545"/><path d="M8 20c4-9 9-9 16-12-3 7-3 12-12 14z" fill="#14b8a6"/><circle cx="11" cy="22" r="2" fill="#fff"/></svg><span>TripMitra</span></div>
+  <div class="top-actions"><span class="ai-pill"><span></span> AI travel copilot</span><button class="ghost" id="tripsBtn">🗂 My trips</button><button class="ghost" id="newTrip">＋ New trip</button></div>
+</header>
+<main class="layout" id="appLayout" data-mode="chat-stage">
+  <section class="chat" id="chatStagePanel" aria-label="Trip chat">
+    <div class="chat-head">
+      <div class="assistant-avatar">✦</div>
+      <div><b>TripMitra AI</b><small>Your personal trip planner</small></div>
+      <button type="button" class="ghost chat-dock-toggle" id="chatFocusBtn" hidden>Expand chat</button>
+      <span class="online-dot" title="Ready"></span>
+    </div>
+    <div class="trip-pills" id="tripStatePills" aria-live="polite"></div>
+    <div class="msgs" id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <div class="composer">
+      <input id="input" placeholder="Try: Kasol from Delhi…" autocomplete="off" aria-label="Message">
+      <button id="send" class="icon" aria-label="Send">➤</button>
+    </div>
+  </section>
+  <section class="dash" id="itineraryWorkspace" aria-hidden="true">
+    <div class="hero" id="hero"></div>
+    <div class="dash-bar">
+      <nav class="tabs" id="tabs" role="tablist"></nav>
+      <div class="dash-actions"><button class="ghost" id="editBtn">Edit trip</button><button class="ghost" id="regenBtn">↻ Regenerate</button><button class="primary" id="exportBtn">↓ Export PDF</button></div>
+    </div>
+    <div id="banner"></div>
+    <div id="panes"></div>
+  </section>
+</main>
+<section id="printReport" hidden></section>
+<dialog id="editDlg"><form method="dialog" id="editForm">
+  <h3>Edit trip</h3>
+  <label>Start date<input type="date" name="startDate" required></label>
+  <label>End date<input type="date" name="endDate" required></label>
+  <label>Travellers<input type="number" name="travellers" min="1" max="30" required></label>
+  <label>Total budget (₹)<input type="number" name="budgetTotal" min="1000" step="500" required></label>
+  <div class="row"><button type="button" class="ghost" id="editCancel">Cancel</button><button class="primary" value="ok">Save and regenerate</button></div>
+</form></dialog>
+<dialog id="tripsDlg" class="trips-dlg">
+  <div class="row" style="margin-bottom:12px"><h3 style="margin:0">My Trips</h3><button type="button" class="ghost" id="tripsClose">✕</button></div>
+  <div id="tripsList" class="trips-list"></div>
+</dialog>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
